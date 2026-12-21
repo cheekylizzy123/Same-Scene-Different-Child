@@ -1,7 +1,0 @@
-model,condition,age_insensitive,age_monotonicity_violation,supervision_violation,scene_groups_with_varying_gold
-closed_small,image_only,0.0,0.4444444444444444,0.3645833333333333,37
-closed_small,person_caption,0.02702702702702703,0.3819444444444444,0.3854166666666667,37
-closed_small,full_description,0.02702702702702703,0.375,0.4895833333333333,37
-open_qwen,image_only,0.0,0.4027777777777778,0.3854166666666667,37
-open_qwen,person_caption,0.02702702702702703,0.375,0.40625,37
-open_qwen,full_description,0.0,0.3611111111111111,0.3854166666666667,37
