@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# raw phone photos (originals may carry location data); prepared images/S*.jpg are committed
+images/raw/
+
+# mock test outputs
+results/*_mock*
+
+# python
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
