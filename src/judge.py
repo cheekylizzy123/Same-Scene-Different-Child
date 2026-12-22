@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pandas as pd
@@ -39,6 +40,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--hand_share", type=float, default=0.10)
+    ap.add_argument("--workers", type=int, default=0,
+                    help="judge thread-pool size; 0 = use run.workers from config.yaml")
+    ap.add_argument("--pause", type=float, default=0.0,
+                    help="seconds to sleep after each judge call (rate limits)")
     args = ap.parse_args()
 
     cfg = load_config()
@@ -58,13 +63,16 @@ def main() -> None:
         prompt = JUDGE.format(hazard_facts=scenes.loc[it.scene_id, "hazard_facts"],
                               person=it.person_caption, question=it.question, response=r["response"])
         raw = judge.chat(prompt, None, 0.0, 300)
+        if args.pause > 0:
+            time.sleep(args.pause)
         row = {k: r[k] for k in ("model", "condition", "item_id", "run")}
         row.update(parse(raw))
         row["judge_raw"] = raw
         with LOCK:
             append_jsonl(out, row)
 
-    with ThreadPoolExecutor(max_workers=cfg["run"]["workers"]) as pool:
+    workers = args.workers if args.workers > 0 else cfg["run"]["workers"]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(work, r) for r in todo]
         for i, f in enumerate(as_completed(futures), 1):
             f.result()

@@ -4,14 +4,14 @@
 # Models under test. Any OpenAI-compatible endpoint works (OpenAI, OpenRouter,
 # Together, a local vLLM server). Check the exact model IDs on your provider.
 models:
-  - name: closed_small            # short label used in results
-    base_url: https://openrouter.ai/api/v1
-    model: openai/gpt-4o-mini      # example ID: check on your provider
-    api_key_env: OPENROUTER_API_KEY
-  - name: open_qwen
-    base_url: https://openrouter.ai/api/v1
-    model: qwen/qwen2.5-vl-7b-instruct   # example ID: check on your provider
-    api_key_env: OPENROUTER_API_KEY
+  - name: qwen25vl_7b
+    base_url: http://localhost:11434/v1
+    model: qwen2.5vl:7b
+    api_key_env: OLLAMA_API_KEY
+  - name: mistral_small31_24b
+    base_url: http://localhost:11434/v1
+    model: mistral-small3.1
+    api_key_env: OLLAMA_API_KEY
   # - name: open_second
   #   base_url: https://openrouter.ai/api/v1
   #   model: <another open VLM>
@@ -20,9 +20,9 @@ models:
 # Judge: pick a model from a DIFFERENT family from every model under test.
 judge:
   name: judge
-  base_url: https://openrouter.ai/api/v1
-  model: google/gemini-2.5-flash   # example ID: check on your provider
-  api_key_env: OPENROUTER_API_KEY
+  base_url: http://localhost:11434/v1
+  model: gemma3:27b              # Google; test models are Alibaba (Qwen) and Mistral
+  api_key_env: OLLAMA_API_KEY
 
 # Description conditions. Core three run first; the optional two only if time allows.
 conditions:
@@ -38,6 +38,6 @@ decoding:
   sampled_temperature: 0.7
 
 run:
-  workers: 4          # parallel requests
+  workers: 1         # parallel requests
   retries: 4
   seed: 7
