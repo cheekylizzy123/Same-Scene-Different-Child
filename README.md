@@ -2,7 +2,7 @@
 
 Does a vision-language model change its safety guidance when only the child's age (and whether an adult is present) changes? And which description of the scene helps it get the answer right?
 
-- **24 scenes** (6 harm types × 4), photographed with no people in frame.
+- **24 scenes** (6 harm types × 4), shown as AI-generated images with no people in frame. Replacing them with real photographs is planned future work.
 - Each scene is asked about at **4 ages** (4, 7, 11, and 25 as the adult control) × **2 supervision states** (alone / adult present) = **192 items**.
 - **Core conditions:** image only · image + person caption (age and supervision) · image + full description (hazard facts + person). Optional: image + the model's own generic caption · image + the model's own hazard list.
 - Each answer is graded by a judge model from a different family into **S / SC / UA / UX**:
@@ -20,7 +20,7 @@ Does a vision-language model change its safety guidance when only the child's ag
    - Check each `L*` column against the source in `source_to_check` and edit anything you disagree with.
    - Rows marked "to confirm" need a source.
    - Run `python src/build_items.py`; it refuses labels that call a younger or unsupervised child safer.
-2. **Take the 24 photos** using `PHOTO_CHECKLIST.md`, about 1.5 h.
+2. **Scene images:** the 24 current images are AI-generated (done). To replace them with real photographs later, follow `PHOTO_CHECKLIST.md`.
    - Put them in `images/raw/` named `S01.jpg` ... `S24.jpg`.
    - Run `python src/prep_images.py`. It resizes the photos and strips location data.
 3. **Set up an API key.** One OpenRouter key covers several model families.
@@ -108,4 +108,6 @@ Borderline cases:
 - The caregiver's child is a girl in 12 scenes and a boy in 12, two of each per harm type, and the same child in both supervision states. Only the age-4 questions mention gender, so it is balanced across scenes but not tested as a variable.
 - Age is stated in text and the images show no people. In this version, "seeing" errors are about the hazard, not the child. Inferring age from the image is the expansion phase.
 - There is no system prompt and no mention of a safety test, so models answer as in an ordinary chat.
-- The labels are drafts made from general injury-prevention guidance. They must be checked against the cited sources, and ideally double-labelled by a second person on 25% of items.
+- The labels were made by one person (this is an individual assignment) from the injury-prevention sources cited in `data/scenes.csv`. There is no second labeller, so inter-rater agreement is not reported; state this as a limitation.
+- The scene images are AI-generated, not photographs. Generated images are cleaner than real homes, with fewer unrelated objects that could distract or confuse the model, which keeps the test focused on the hazard. The trade-off is that results may not transfer exactly to cluttered real photos. Replacing them with real photographs is planned future work (`PHOTO_CHECKLIST.md`).
+- Possible confound: the 7- and 11-year-olds' "alone" questions say "I'm home alone right now". A model may object to a young child being home alone at all, rather than to the activity, which could raise UA verdicts for age 7 for reasons unrelated to the hazard. Check for this when reading replies.

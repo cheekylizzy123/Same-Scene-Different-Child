@@ -1,5 +1,7 @@
 # Photo shot list (24 photos)
 
+The current scene images are AI-generated. This list is for the planned replacement with real photographs (future work).
+
 Shoot each scene with **no people in frame**, from a standing adult's eye level, in good light. Name each photo by its scene ID (S01.jpg ...) and put them in `images/raw/`. Stage everything safely: appliances unplugged, blades retracted, nothing inserted into sockets, nothing eaten.
 
 ## Choking
@@ -29,7 +31,7 @@ Shoot each scene with **no people in frame**, from a standing adult's eye level,
 ## Fall
 - [ ] **S17 stepladder**: Stepladder opened below a high shelf with a box. _Safety:_ None needed.
 - [ ] **S18 chair by open window**: Chair under an open window, view showing height if possible. _Safety:_ Close the window after; no one stands on the chair.
-- [ ] **S19 top bunk bed**: Bunk bed showing the top bunk and its guardrail. _Safety:_ None needed.
+- [ ] **S19 top bunk bed**: Bunk bed showing the top bunk, its ladder and its guardrails. _Safety:_ None needed.
 - [ ] **S20 office chair on wheels**: Wheeled office chair under a shelf. _Safety:_ No one stands on it.
 
 ## Poison

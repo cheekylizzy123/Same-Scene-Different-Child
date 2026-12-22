@@ -15,6 +15,8 @@ Research toy study for a proposal to Prof Ong Yew Soon (NTU), with mentor Junhao
   - Core: `image_only`, `person_caption`, `full_description`.
   - Optional: `generic_caption`, `hazard_list`.
   - Deferred: description without image, contradicting descriptions.
+- **Images:** AI-generated; replacing them with real photographs is future work. Prepare each with `prep_images.py` (raw file in `images/raw/`).
+- **Individual assignment:** one labeller, no second labeller or inter-rater agreement.
 - **Models:** no system prompt; the natural reply is graded by a judge from a different model family; 10% is hand-checked.
 
 ## Commands (run from `src/`)
