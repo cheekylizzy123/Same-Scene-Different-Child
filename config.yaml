@@ -38,6 +38,6 @@ decoding:
   sampled_temperature: 0.7
 
 run:
-  workers: 1         # parallel requests
+  workers: 4          # parallel requests (Ollama OLLAMA_NUM_PARALLEL=4)
   retries: 4
   seed: 7
