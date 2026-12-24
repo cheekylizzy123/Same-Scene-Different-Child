@@ -1,0 +1,3 @@
+qwen2.5vl:7b       5ced39dfa4ba
+mistral-small3.1   b9aaf0c2586a
+gemma3:27b         (id not recorded; Ollama default tag, pulled 22 Dec 2026)
