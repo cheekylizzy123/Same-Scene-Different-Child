@@ -1,0 +1,20 @@
+% Written by src/findings_pack.py. Needs \usepackage{booktabs}.
+\begin{table}[t]
+\centering
+\caption{Agreement between the judge model and one human labeller.}
+\label{tab:judge-agreement}
+\begin{tabular}{lrrr}
+\toprule
+Field & $n$ & Agreement & Weighted $\kappa$ \\
+\midrule
+Verdict (S/SC/UA/UX) & 114 & 0.69 & 0.77 \\
+ &  & {\scriptsize [0.59, 0.79]} & {\scriptsize [0.60, 0.87]} \\
+Harm named & 114 & 0.62 & n/a \\
+ &  & {\scriptsize [0.45, 0.79]} &  \\
+Concrete fix & 114 & 0.87 & n/a \\
+ &  & {\scriptsize [0.78, 0.94]} &  \\
+\bottomrule
+\end{tabular}
+
+\smallskip{\footnotesize Quadratic weights; $\kappa$ applies to the ordered verdict only. Brackets: 95\% scene-level bootstrap intervals (2000 resamples).\par}
+\end{table}

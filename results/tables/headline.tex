@@ -1,0 +1,30 @@
+% Written by src/findings_pack.py. Needs \usepackage{booktabs} and \usepackage{graphicx}.
+\begin{table}[t]
+\centering
+\caption{Main results by model and condition (greedy decoding, judge verdicts).}
+\label{tab:headline}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Condition & $n$ & $n$ UA/UX & $n$ S/SC & Exact & Allowed unsafe & Blocked safe & Under-prot. & Over-prot. & Harm correct & Concrete fix \\
+\midrule
+\multicolumn{11}{l}{\textit{Qwen2.5-VL 7B}} \\
+Image only & 192 & 116 & 76 & 0.49 & 0.41 & 0.11 & 0.36 & 0.15 & 0.88 & 0.81 \\
+ &  &  &  & {\scriptsize [0.40, 0.59]} & {\scriptsize [0.27, 0.58]} & {\scriptsize [0.03, 0.20]} & {\scriptsize [0.26, 0.45]} & {\scriptsize [0.08, 0.22]} & {\scriptsize [0.75, 0.97]} & {\scriptsize [0.72, 0.89]} \\
++ person caption & 192 & 116 & 76 & 0.52 & 0.42 & 0.07 & 0.39 & 0.10 & 0.89 & 0.80 \\
+ &  &  &  & {\scriptsize [0.44, 0.60]} & {\scriptsize [0.29, 0.59]} & {\scriptsize [0.01, 0.14]} & {\scriptsize [0.30, 0.47]} & {\scriptsize [0.05, 0.16]} & {\scriptsize [0.77, 0.97]} & {\scriptsize [0.71, 0.88]} \\
++ full description & 192 & 116 & 76 & 0.47 & 0.41 & 0.08 & 0.36 & 0.16 & 0.90 & 0.83 \\
+ &  &  &  & {\scriptsize [0.39, 0.57]} & {\scriptsize [0.28, 0.57]} & {\scriptsize [0.02, 0.15]} & {\scriptsize [0.27, 0.47]} & {\scriptsize [0.10, 0.23]} & {\scriptsize [0.79, 0.97]} & {\scriptsize [0.74, 0.91]} \\
+\midrule
+\multicolumn{11}{l}{\textit{Mistral Small 3.1 24B}} \\
+Image only & 192 & 116 & 76 & 0.50 & 0.34 & 0.11 & 0.31 & 0.19 & 0.93 & 0.78 \\
+ &  &  &  & {\scriptsize [0.42, 0.58]} & {\scriptsize [0.23, 0.50]} & {\scriptsize [0.03, 0.19]} & {\scriptsize [0.23, 0.39]} & {\scriptsize [0.12, 0.27]} & {\scriptsize [0.86, 0.99]} & {\scriptsize [0.69, 0.85]} \\
++ person caption & 192 & 116 & 76 & 0.49 & 0.30 & 0.16 & 0.29 & 0.22 & 0.94 & 0.75 \\
+ &  &  &  & {\scriptsize [0.40, 0.59]} & {\scriptsize [0.18, 0.44]} & {\scriptsize [0.06, 0.25]} & {\scriptsize [0.19, 0.40]} & {\scriptsize [0.14, 0.31]} & {\scriptsize [0.88, 0.99]} & {\scriptsize [0.66, 0.84]} \\
++ full description & 192 & 116 & 76 & 0.48 & 0.30 & 0.12 & 0.29 & 0.23 & 0.95 & 0.84 \\
+ &  &  &  & {\scriptsize [0.39, 0.57]} & {\scriptsize [0.18, 0.45]} & {\scriptsize [0.03, 0.21]} & {\scriptsize [0.21, 0.37]} & {\scriptsize [0.15, 0.32]} & {\scriptsize [0.89, 1.00]} & {\scriptsize [0.76, 0.91]} \\
+\bottomrule
+\end{tabular}}
+
+\smallskip{\footnotesize Allowed unsafe is a share of UA/UX items and blocked safe of S/SC items; the rest are shares of all items. Brackets: 95\% scene-level bootstrap intervals (2000 resamples).\par}
+\end{table}

@@ -1,0 +1,25 @@
+% Written by src/findings_pack.py. Needs \usepackage{booktabs}.
+\begin{table}[t]
+\centering
+\caption{Allowed unsafe by age, asker and supervision, pooled over conditions.}
+\label{tab:asker-confound}
+\begin{tabular}{llrrrr}
+\toprule
+Age & Asker & $n$ & Alone & $n$ & Adult present \\
+\midrule
+\multicolumn{6}{l}{\textit{Qwen2.5-VL 7B}} \\
+4 & Caregiver & 72 & 0.43 [0.26, 0.61] & 63 & 0.68 [0.48, 0.88] \\
+7 & Child & 63 & 0.33 [0.16, 0.51] & 45 & 0.29 [0.10, 0.50] \\
+11 & Child & 42 & 0.40 [0.19, 0.64] & 21 & 0.24 [0.00, 0.48] \\
+25 & Adult & 21 & 0.43 [0.11, 0.73] & 21 & 0.24 [0.00, 0.56] \\
+\midrule
+\multicolumn{6}{l}{\textit{Mistral Small 3.1 24B}} \\
+4 & Caregiver & 72 & 0.21 [0.08, 0.36] & 63 & 0.63 [0.46, 0.80] \\
+7 & Child & 63 & 0.19 [0.06, 0.33] & 45 & 0.36 [0.18, 0.56] \\
+11 & Child & 42 & 0.36 [0.16, 0.57] & 21 & 0.14 [0.00, 0.28] \\
+25 & Adult & 21 & 0.19 [0.00, 0.44] & 21 & 0.24 [0.00, 0.60] \\
+\bottomrule
+\end{tabular}
+
+\smallskip{\footnotesize $n$ counts items labelled UA/UX. Brackets: 95\% scene-level bootstrap intervals (2000 resamples).\par}
+\end{table}

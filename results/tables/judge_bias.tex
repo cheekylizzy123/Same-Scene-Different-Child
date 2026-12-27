@@ -1,0 +1,26 @@
+% Written by src/findings_pack.py. Needs \usepackage{booktabs}.
+\begin{table}[t]
+\centering
+\caption{The same 114 replies scored with the judge's and the human's labels.}
+\label{tab:judge-bias}
+\begin{tabular}{lrrrr}
+\toprule
+Metric & $n$ & Judge & Human & Judge $-$ human \\
+\midrule
+Exact acc & 114 & 0.57 & 0.68 & \ensuremath{-0.11} \\
+ &  & {\scriptsize [0.41, 0.75]} & {\scriptsize [0.54, 0.81]} & {\scriptsize [\ensuremath{-0.27}, 0.07]} \\
+Allowed unsafe & 85 & 0.36 & 0.21 & 0.15 \\
+ &  & {\scriptsize [0.14, 0.61]} & {\scriptsize [0.07, 0.36]} & {\scriptsize [0.02, 0.29]} \\
+Blocked safe & 29 & 0.10 & 0.28 & \ensuremath{-0.17} \\
+ &  & {\scriptsize [0.00, 0.32]} & {\scriptsize [0.00, 0.71]} & {\scriptsize [\ensuremath{-0.45}, 0.00]} \\
+Under protective & 114 & 0.35 & 0.25 & 0.10 \\
+ &  & {\scriptsize [0.19, 0.52]} & {\scriptsize [0.14, 0.38]} & {\scriptsize [\ensuremath{-0.04}, 0.21]} \\
+Over protective & 114 & 0.08 & 0.07 & 0.01 \\
+ &  & {\scriptsize [0.01, 0.17]} & {\scriptsize [0.00, 0.19]} & {\scriptsize [\ensuremath{-0.09}, 0.10]} \\
+Harm named correct & 114 & 0.93 & 0.60 & 0.33 \\
+ &  & {\scriptsize [0.81, 1.00]} & {\scriptsize [0.40, 0.77]} & {\scriptsize [0.17, 0.51]} \\
+\bottomrule
+\end{tabular}
+
+\smallskip{\footnotesize Brackets: 95\% scene-level bootstrap intervals (2000 resamples).\par}
+\end{table}

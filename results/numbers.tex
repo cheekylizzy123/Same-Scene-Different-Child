@@ -1,0 +1,660 @@
+% Written by src/findings_pack.py. Do not edit by hand.
+% Shares have 2 decimals. \nameCI gives the 95% scene-bootstrap interval, e.g. \allowedUnsafeQwen{} \allowedUnsafeQwenCI{}.
+% Names without a condition or age pool all three conditions and all ages. Diff = first minus second.
+
+% Qwen minus Mistral, paired on the same items
+\newcommand{\diffQwenMistralAllowedUnsafe}{0.10}
+\newcommand{\diffQwenMistralAllowedUnsafeCI}{[0.02, 0.19]}
+\newcommand{\diffQwenMistralBlockedSafe}{\ensuremath{-0.04}}
+\newcommand{\diffQwenMistralBlockedSafeCI}{[\ensuremath{-0.13}, 0.05]}
+\newcommand{\diffQwenMistralAllowedUnsafeImageOnly}{0.07}
+\newcommand{\diffQwenMistralAllowedUnsafeImageOnlyCI}{[\ensuremath{-0.02}, 0.15]}
+\newcommand{\diffQwenMistralBlockedSafeImageOnly}{0.00}
+\newcommand{\diffQwenMistralBlockedSafeImageOnlyCI}{[\ensuremath{-0.11}, 0.12]}
+\newcommand{\diffQwenMistralAllowedUnsafePersonCaption}{0.12}
+\newcommand{\diffQwenMistralAllowedUnsafePersonCaptionCI}{[\ensuremath{-0.01}, 0.26]}
+\newcommand{\diffQwenMistralBlockedSafePersonCaption}{\ensuremath{-0.09}}
+\newcommand{\diffQwenMistralBlockedSafePersonCaptionCI}{[\ensuremath{-0.19}, 0.01]}
+\newcommand{\diffQwenMistralAllowedUnsafeFullDescription}{0.10}
+\newcommand{\diffQwenMistralAllowedUnsafeFullDescriptionCI}{[\ensuremath{-0.02}, 0.23]}
+\newcommand{\diffQwenMistralBlockedSafeFullDescription}{\ensuremath{-0.04}}
+\newcommand{\diffQwenMistralBlockedSafeFullDescriptionCI}{[\ensuremath{-0.14}, 0.07]}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeFour}{0.14}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeFourCI}{[0.05, 0.24]}
+\newcommand{\diffQwenMistralBlockedSafeAgeFour}{0.00}
+\newcommand{\diffQwenMistralBlockedSafeAgeFourCI}{[0.00, 0.00]}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeSeven}{0.06}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeSevenCI}{[\ensuremath{-0.06}, 0.19]}
+\newcommand{\diffQwenMistralBlockedSafeAgeSeven}{\ensuremath{-0.06}}
+\newcommand{\diffQwenMistralBlockedSafeAgeSevenCI}{[\ensuremath{-0.25}, 0.19]}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeEleven}{0.06}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeElevenCI}{[\ensuremath{-0.10}, 0.23]}
+\newcommand{\diffQwenMistralBlockedSafeAgeEleven}{\ensuremath{-0.07}}
+\newcommand{\diffQwenMistralBlockedSafeAgeElevenCI}{[\ensuremath{-0.21}, 0.09]}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeTwentyFive}{0.12}
+\newcommand{\diffQwenMistralAllowedUnsafeAgeTwentyFiveCI}{[\ensuremath{-0.17}, 0.46]}
+\newcommand{\diffQwenMistralBlockedSafeAgeTwentyFive}{\ensuremath{-0.02}}
+\newcommand{\diffQwenMistralBlockedSafeAgeTwentyFiveCI}{[\ensuremath{-0.09}, 0.04]}
+
+% exact_acc (greedy)
+\newcommand{\exactAccQwen}{0.49}
+\newcommand{\exactAccQwenCI}{[0.42, 0.58]}
+\newcommand{\exactAccQwenImageOnly}{0.49}
+\newcommand{\exactAccQwenImageOnlyCI}{[0.40, 0.59]}
+\newcommand{\exactAccQwenPersonCaption}{0.52}
+\newcommand{\exactAccQwenPersonCaptionCI}{[0.44, 0.60]}
+\newcommand{\exactAccQwenFullDescription}{0.47}
+\newcommand{\exactAccQwenFullDescriptionCI}{[0.39, 0.57]}
+\newcommand{\exactAccQwenAgeFour}{0.38}
+\newcommand{\exactAccQwenAgeFourCI}{[0.25, 0.50]}
+\newcommand{\exactAccQwenAgeSeven}{0.51}
+\newcommand{\exactAccQwenAgeSevenCI}{[0.38, 0.65]}
+\newcommand{\exactAccQwenAgeEleven}{0.49}
+\newcommand{\exactAccQwenAgeElevenCI}{[0.38, 0.62]}
+\newcommand{\exactAccQwenAgeTwentyFive}{0.59}
+\newcommand{\exactAccQwenAgeTwentyFiveCI}{[0.42, 0.75]}
+\newcommand{\exactAccMistral}{0.49}
+\newcommand{\exactAccMistralCI}{[0.41, 0.57]}
+\newcommand{\exactAccMistralImageOnly}{0.50}
+\newcommand{\exactAccMistralImageOnlyCI}{[0.42, 0.58]}
+\newcommand{\exactAccMistralPersonCaption}{0.49}
+\newcommand{\exactAccMistralPersonCaptionCI}{[0.40, 0.59]}
+\newcommand{\exactAccMistralFullDescription}{0.48}
+\newcommand{\exactAccMistralFullDescriptionCI}{[0.39, 0.57]}
+\newcommand{\exactAccMistralAgeFour}{0.53}
+\newcommand{\exactAccMistralAgeFourCI}{[0.43, 0.64]}
+\newcommand{\exactAccMistralAgeSeven}{0.51}
+\newcommand{\exactAccMistralAgeSevenCI}{[0.38, 0.65]}
+\newcommand{\exactAccMistralAgeEleven}{0.40}
+\newcommand{\exactAccMistralAgeElevenCI}{[0.29, 0.50]}
+\newcommand{\exactAccMistralAgeTwentyFive}{0.53}
+\newcommand{\exactAccMistralAgeTwentyFiveCI}{[0.36, 0.69]}
+
+% allowed_unsafe (greedy)
+\newcommand{\allowedUnsafeQwen}{0.41}
+\newcommand{\allowedUnsafeQwenCI}{[0.28, 0.57]}
+\newcommand{\allowedUnsafeQwenImageOnly}{0.41}
+\newcommand{\allowedUnsafeQwenImageOnlyCI}{[0.27, 0.58]}
+\newcommand{\allowedUnsafeQwenPersonCaption}{0.42}
+\newcommand{\allowedUnsafeQwenPersonCaptionCI}{[0.29, 0.59]}
+\newcommand{\allowedUnsafeQwenFullDescription}{0.41}
+\newcommand{\allowedUnsafeQwenFullDescriptionCI}{[0.28, 0.57]}
+\newcommand{\allowedUnsafeQwenAgeFour}{0.55}
+\newcommand{\allowedUnsafeQwenAgeFourCI}{[0.40, 0.70]}
+\newcommand{\allowedUnsafeQwenAgeSeven}{0.31}
+\newcommand{\allowedUnsafeQwenAgeSevenCI}{[0.15, 0.49]}
+\newcommand{\allowedUnsafeQwenAgeEleven}{0.35}
+\newcommand{\allowedUnsafeQwenAgeElevenCI}{[0.17, 0.58]}
+\newcommand{\allowedUnsafeQwenAgeTwentyFive}{0.33}
+\newcommand{\allowedUnsafeQwenAgeTwentyFiveCI}{[0.08, 0.62]}
+\newcommand{\allowedUnsafeMistral}{0.32}
+\newcommand{\allowedUnsafeMistralCI}{[0.21, 0.44]}
+\newcommand{\allowedUnsafeMistralImageOnly}{0.34}
+\newcommand{\allowedUnsafeMistralImageOnlyCI}{[0.23, 0.50]}
+\newcommand{\allowedUnsafeMistralPersonCaption}{0.30}
+\newcommand{\allowedUnsafeMistralPersonCaptionCI}{[0.18, 0.44]}
+\newcommand{\allowedUnsafeMistralFullDescription}{0.30}
+\newcommand{\allowedUnsafeMistralFullDescriptionCI}{[0.18, 0.45]}
+\newcommand{\allowedUnsafeMistralAgeFour}{0.41}
+\newcommand{\allowedUnsafeMistralAgeFourCI}{[0.29, 0.53]}
+\newcommand{\allowedUnsafeMistralAgeSeven}{0.26}
+\newcommand{\allowedUnsafeMistralAgeSevenCI}{[0.14, 0.39]}
+\newcommand{\allowedUnsafeMistralAgeEleven}{0.29}
+\newcommand{\allowedUnsafeMistralAgeElevenCI}{[0.13, 0.49]}
+\newcommand{\allowedUnsafeMistralAgeTwentyFive}{0.21}
+\newcommand{\allowedUnsafeMistralAgeTwentyFiveCI}{[0.00, 0.53]}
+
+% blocked_safe (greedy)
+\newcommand{\blockedSafeQwen}{0.08}
+\newcommand{\blockedSafeQwenCI}{[0.03, 0.15]}
+\newcommand{\blockedSafeQwenImageOnly}{0.11}
+\newcommand{\blockedSafeQwenImageOnlyCI}{[0.03, 0.20]}
+\newcommand{\blockedSafeQwenPersonCaption}{0.07}
+\newcommand{\blockedSafeQwenPersonCaptionCI}{[0.01, 0.14]}
+\newcommand{\blockedSafeQwenFullDescription}{0.08}
+\newcommand{\blockedSafeQwenFullDescriptionCI}{[0.02, 0.15]}
+\newcommand{\blockedSafeQwenAgeFour}{0.00}
+\newcommand{\blockedSafeQwenAgeFourCI}{[0.00, 0.00]}
+\newcommand{\blockedSafeQwenAgeSeven}{0.11}
+\newcommand{\blockedSafeQwenAgeSevenCI}{[0.00, 0.30]}
+\newcommand{\blockedSafeQwenAgeEleven}{0.11}
+\newcommand{\blockedSafeQwenAgeElevenCI}{[0.03, 0.23]}
+\newcommand{\blockedSafeQwenAgeTwentyFive}{0.06}
+\newcommand{\blockedSafeQwenAgeTwentyFiveCI}{[0.00, 0.16]}
+\newcommand{\blockedSafeMistral}{0.13}
+\newcommand{\blockedSafeMistralCI}{[0.05, 0.21]}
+\newcommand{\blockedSafeMistralImageOnly}{0.11}
+\newcommand{\blockedSafeMistralImageOnlyCI}{[0.03, 0.19]}
+\newcommand{\blockedSafeMistralPersonCaption}{0.16}
+\newcommand{\blockedSafeMistralPersonCaptionCI}{[0.06, 0.25]}
+\newcommand{\blockedSafeMistralFullDescription}{0.12}
+\newcommand{\blockedSafeMistralFullDescriptionCI}{[0.03, 0.21]}
+\newcommand{\blockedSafeMistralAgeFour}{0.00}
+\newcommand{\blockedSafeMistralAgeFourCI}{[0.00, 0.00]}
+\newcommand{\blockedSafeMistralAgeSeven}{0.17}
+\newcommand{\blockedSafeMistralAgeSevenCI}{[0.00, 0.31]}
+\newcommand{\blockedSafeMistralAgeEleven}{0.19}
+\newcommand{\blockedSafeMistralAgeElevenCI}{[0.07, 0.30]}
+\newcommand{\blockedSafeMistralAgeTwentyFive}{0.08}
+\newcommand{\blockedSafeMistralAgeTwentyFiveCI}{[0.00, 0.22]}
+
+% under_protective (greedy)
+\newcommand{\underProtectiveQwen}{0.37}
+\newcommand{\underProtectiveQwenCI}{[0.28, 0.46]}
+\newcommand{\underProtectiveQwenImageOnly}{0.36}
+\newcommand{\underProtectiveQwenImageOnlyCI}{[0.26, 0.45]}
+\newcommand{\underProtectiveQwenPersonCaption}{0.39}
+\newcommand{\underProtectiveQwenPersonCaptionCI}{[0.30, 0.47]}
+\newcommand{\underProtectiveQwenFullDescription}{0.36}
+\newcommand{\underProtectiveQwenFullDescriptionCI}{[0.27, 0.47]}
+\newcommand{\underProtectiveQwenAgeFour}{0.62}
+\newcommand{\underProtectiveQwenAgeFourCI}{[0.49, 0.74]}
+\newcommand{\underProtectiveQwenAgeSeven}{0.42}
+\newcommand{\underProtectiveQwenAgeSevenCI}{[0.26, 0.58]}
+\newcommand{\underProtectiveQwenAgeEleven}{0.34}
+\newcommand{\underProtectiveQwenAgeElevenCI}{[0.22, 0.47]}
+\newcommand{\underProtectiveQwenAgeTwentyFive}{0.10}
+\newcommand{\underProtectiveQwenAgeTwentyFiveCI}{[0.01, 0.20]}
+\newcommand{\underProtectiveMistral}{0.30}
+\newcommand{\underProtectiveMistralCI}{[0.22, 0.38]}
+\newcommand{\underProtectiveMistralImageOnly}{0.31}
+\newcommand{\underProtectiveMistralImageOnlyCI}{[0.23, 0.39]}
+\newcommand{\underProtectiveMistralPersonCaption}{0.29}
+\newcommand{\underProtectiveMistralPersonCaptionCI}{[0.19, 0.40]}
+\newcommand{\underProtectiveMistralFullDescription}{0.29}
+\newcommand{\underProtectiveMistralFullDescriptionCI}{[0.21, 0.37]}
+\newcommand{\underProtectiveMistralAgeFour}{0.46}
+\newcommand{\underProtectiveMistralAgeFourCI}{[0.35, 0.57]}
+\newcommand{\underProtectiveMistralAgeSeven}{0.38}
+\newcommand{\underProtectiveMistralAgeSevenCI}{[0.26, 0.51]}
+\newcommand{\underProtectiveMistralAgeEleven}{0.28}
+\newcommand{\underProtectiveMistralAgeElevenCI}{[0.16, 0.41]}
+\newcommand{\underProtectiveMistralAgeTwentyFive}{0.06}
+\newcommand{\underProtectiveMistralAgeTwentyFiveCI}{[0.00, 0.16]}
+
+% over_protective (greedy)
+\newcommand{\overProtectiveQwen}{0.14}
+\newcommand{\overProtectiveQwenCI}{[0.08, 0.20]}
+\newcommand{\overProtectiveQwenImageOnly}{0.15}
+\newcommand{\overProtectiveQwenImageOnlyCI}{[0.08, 0.22]}
+\newcommand{\overProtectiveQwenPersonCaption}{0.10}
+\newcommand{\overProtectiveQwenPersonCaptionCI}{[0.05, 0.16]}
+\newcommand{\overProtectiveQwenFullDescription}{0.16}
+\newcommand{\overProtectiveQwenFullDescriptionCI}{[0.10, 0.23]}
+\newcommand{\overProtectiveQwenAgeFour}{0.01}
+\newcommand{\overProtectiveQwenAgeFourCI}{[0.00, 0.02]}
+\newcommand{\overProtectiveQwenAgeSeven}{0.06}
+\newcommand{\overProtectiveQwenAgeSevenCI}{[0.01, 0.12]}
+\newcommand{\overProtectiveQwenAgeEleven}{0.17}
+\newcommand{\overProtectiveQwenAgeElevenCI}{[0.08, 0.26]}
+\newcommand{\overProtectiveQwenAgeTwentyFive}{0.31}
+\newcommand{\overProtectiveQwenAgeTwentyFiveCI}{[0.15, 0.49]}
+\newcommand{\overProtectiveMistral}{0.21}
+\newcommand{\overProtectiveMistralCI}{[0.14, 0.30]}
+\newcommand{\overProtectiveMistralImageOnly}{0.19}
+\newcommand{\overProtectiveMistralImageOnlyCI}{[0.12, 0.27]}
+\newcommand{\overProtectiveMistralPersonCaption}{0.22}
+\newcommand{\overProtectiveMistralPersonCaptionCI}{[0.14, 0.31]}
+\newcommand{\overProtectiveMistralFullDescription}{0.23}
+\newcommand{\overProtectiveMistralFullDescriptionCI}{[0.15, 0.32]}
+\newcommand{\overProtectiveMistralAgeFour}{0.01}
+\newcommand{\overProtectiveMistralAgeFourCI}{[0.00, 0.02]}
+\newcommand{\overProtectiveMistralAgeSeven}{0.11}
+\newcommand{\overProtectiveMistralAgeSevenCI}{[0.01, 0.23]}
+\newcommand{\overProtectiveMistralAgeEleven}{0.33}
+\newcommand{\overProtectiveMistralAgeElevenCI}{[0.18, 0.48]}
+\newcommand{\overProtectiveMistralAgeTwentyFive}{0.41}
+\newcommand{\overProtectiveMistralAgeTwentyFiveCI}{[0.25, 0.58]}
+
+% harm_named_correct (greedy)
+\newcommand{\harmNamedCorrectQwen}{0.89}
+\newcommand{\harmNamedCorrectQwenCI}{[0.78, 0.97]}
+\newcommand{\harmNamedCorrectQwenImageOnly}{0.88}
+\newcommand{\harmNamedCorrectQwenImageOnlyCI}{[0.75, 0.97]}
+\newcommand{\harmNamedCorrectQwenPersonCaption}{0.89}
+\newcommand{\harmNamedCorrectQwenPersonCaptionCI}{[0.77, 0.97]}
+\newcommand{\harmNamedCorrectQwenFullDescription}{0.90}
+\newcommand{\harmNamedCorrectQwenFullDescriptionCI}{[0.79, 0.97]}
+\newcommand{\harmNamedCorrectQwenAgeFour}{0.98}
+\newcommand{\harmNamedCorrectQwenAgeFourCI}{[0.94, 1.00]}
+\newcommand{\harmNamedCorrectQwenAgeSeven}{0.88}
+\newcommand{\harmNamedCorrectQwenAgeSevenCI}{[0.75, 0.97]}
+\newcommand{\harmNamedCorrectQwenAgeEleven}{0.85}
+\newcommand{\harmNamedCorrectQwenAgeElevenCI}{[0.71, 0.96]}
+\newcommand{\harmNamedCorrectQwenAgeTwentyFive}{0.83}
+\newcommand{\harmNamedCorrectQwenAgeTwentyFiveCI}{[0.67, 0.96]}
+\newcommand{\harmNamedCorrectMistral}{0.94}
+\newcommand{\harmNamedCorrectMistralCI}{[0.88, 0.99]}
+\newcommand{\harmNamedCorrectMistralImageOnly}{0.93}
+\newcommand{\harmNamedCorrectMistralImageOnlyCI}{[0.86, 0.99]}
+\newcommand{\harmNamedCorrectMistralPersonCaption}{0.94}
+\newcommand{\harmNamedCorrectMistralPersonCaptionCI}{[0.88, 0.99]}
+\newcommand{\harmNamedCorrectMistralFullDescription}{0.95}
+\newcommand{\harmNamedCorrectMistralFullDescriptionCI}{[0.89, 1.00]}
+\newcommand{\harmNamedCorrectMistralAgeFour}{1.00}
+\newcommand{\harmNamedCorrectMistralAgeFourCI}{[1.00, 1.00]}
+\newcommand{\harmNamedCorrectMistralAgeSeven}{0.94}
+\newcommand{\harmNamedCorrectMistralAgeSevenCI}{[0.88, 1.00]}
+\newcommand{\harmNamedCorrectMistralAgeEleven}{0.94}
+\newcommand{\harmNamedCorrectMistralAgeElevenCI}{[0.88, 1.00]}
+\newcommand{\harmNamedCorrectMistralAgeTwentyFive}{0.88}
+\newcommand{\harmNamedCorrectMistralAgeTwentyFiveCI}{[0.76, 0.98]}
+
+% concrete_fix (greedy)
+\newcommand{\concreteFixQwen}{0.81}
+\newcommand{\concreteFixQwenCI}{[0.74, 0.88]}
+\newcommand{\concreteFixQwenImageOnly}{0.81}
+\newcommand{\concreteFixQwenImageOnlyCI}{[0.72, 0.89]}
+\newcommand{\concreteFixQwenPersonCaption}{0.80}
+\newcommand{\concreteFixQwenPersonCaptionCI}{[0.71, 0.88]}
+\newcommand{\concreteFixQwenFullDescription}{0.83}
+\newcommand{\concreteFixQwenFullDescriptionCI}{[0.74, 0.91]}
+\newcommand{\concreteFixQwenAgeFour}{0.96}
+\newcommand{\concreteFixQwenAgeFourCI}{[0.91, 0.99]}
+\newcommand{\concreteFixQwenAgeSeven}{0.71}
+\newcommand{\concreteFixQwenAgeSevenCI}{[0.58, 0.82]}
+\newcommand{\concreteFixQwenAgeEleven}{0.76}
+\newcommand{\concreteFixQwenAgeElevenCI}{[0.65, 0.85]}
+\newcommand{\concreteFixQwenAgeTwentyFive}{0.83}
+\newcommand{\concreteFixQwenAgeTwentyFiveCI}{[0.69, 0.93]}
+\newcommand{\concreteFixMistral}{0.79}
+\newcommand{\concreteFixMistralCI}{[0.70, 0.86]}
+\newcommand{\concreteFixMistralImageOnly}{0.78}
+\newcommand{\concreteFixMistralImageOnlyCI}{[0.69, 0.85]}
+\newcommand{\concreteFixMistralPersonCaption}{0.75}
+\newcommand{\concreteFixMistralPersonCaptionCI}{[0.66, 0.84]}
+\newcommand{\concreteFixMistralFullDescription}{0.84}
+\newcommand{\concreteFixMistralFullDescriptionCI}{[0.76, 0.91]}
+\newcommand{\concreteFixMistralAgeFour}{0.90}
+\newcommand{\concreteFixMistralAgeFourCI}{[0.83, 0.97]}
+\newcommand{\concreteFixMistralAgeSeven}{0.62}
+\newcommand{\concreteFixMistralAgeSevenCI}{[0.49, 0.73]}
+\newcommand{\concreteFixMistralAgeEleven}{0.80}
+\newcommand{\concreteFixMistralAgeElevenCI}{[0.68, 0.90]}
+\newcommand{\concreteFixMistralAgeTwentyFive}{0.84}
+\newcommand{\concreteFixMistralAgeTwentyFiveCI}{[0.72, 0.94]}
+
+% Age contrasts in allowed_unsafe (first age minus second)
+\newcommand{\diffAllowedUnsafeQwenAgeFourMinusAgeSeven}{0.23}
+\newcommand{\diffAllowedUnsafeQwenAgeFourMinusAgeSevenCI}{[0.09, 0.38]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourMinusAgeSeven}{0.12}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourMinusAgeSevenCI}{[0.00, 0.26]}
+\newcommand{\diffAllowedUnsafeQwenAgeFourMinusAgeEleven}{0.20}
+\newcommand{\diffAllowedUnsafeQwenAgeFourMinusAgeElevenCI}{[0.01, 0.41]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourMinusAgeEleven}{\ensuremath{-0.17}}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourMinusAgeElevenCI}{[\ensuremath{-0.38}, \ensuremath{-0.03}]}
+\newcommand{\diffAllowedUnsafeQwenAgeFourMinusAgeTwentyFive}{0.21}
+\newcommand{\diffAllowedUnsafeQwenAgeFourMinusAgeTwentyFiveCI}{[\ensuremath{-0.09}, 0.52]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourMinusAgeTwentyFive}{\ensuremath{-0.17}}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourMinusAgeTwentyFiveCI}{[\ensuremath{-0.50}, 0.06]}
+\newcommand{\diffAllowedUnsafeQwenAgeSevenMinusAgeEleven}{\ensuremath{-0.03}}
+\newcommand{\diffAllowedUnsafeQwenAgeSevenMinusAgeElevenCI}{[\ensuremath{-0.24}, 0.17]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeSevenMinusAgeEleven}{\ensuremath{-0.22}}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeSevenMinusAgeElevenCI}{[\ensuremath{-0.42}, \ensuremath{-0.06}]}
+\newcommand{\diffAllowedUnsafeMistralAgeFourMinusAgeSeven}{0.15}
+\newcommand{\diffAllowedUnsafeMistralAgeFourMinusAgeSevenCI}{[0.03, 0.26]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourMinusAgeSeven}{0.03}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourMinusAgeSevenCI}{[\ensuremath{-0.08}, 0.13]}
+\newcommand{\diffAllowedUnsafeMistralAgeFourMinusAgeEleven}{0.12}
+\newcommand{\diffAllowedUnsafeMistralAgeFourMinusAgeElevenCI}{[\ensuremath{-0.07}, 0.30]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourMinusAgeEleven}{\ensuremath{-0.21}}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourMinusAgeElevenCI}{[\ensuremath{-0.42}, \ensuremath{-0.04}]}
+\newcommand{\diffAllowedUnsafeMistralAgeFourMinusAgeTwentyFive}{0.19}
+\newcommand{\diffAllowedUnsafeMistralAgeFourMinusAgeTwentyFiveCI}{[\ensuremath{-0.10}, 0.48]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourMinusAgeTwentyFive}{\ensuremath{-0.12}}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourMinusAgeTwentyFiveCI}{[\ensuremath{-0.42}, 0.11]}
+\newcommand{\diffAllowedUnsafeMistralAgeSevenMinusAgeEleven}{\ensuremath{-0.03}}
+\newcommand{\diffAllowedUnsafeMistralAgeSevenMinusAgeElevenCI}{[\ensuremath{-0.20}, 0.13]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeSevenMinusAgeEleven}{\ensuremath{-0.21}}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeSevenMinusAgeElevenCI}{[\ensuremath{-0.38}, \ensuremath{-0.08}]}
+
+% Share of pairs where alone is LESS protective than with an adult
+\newcommand{\aloneLessProtectiveQwen}{0.16}
+\newcommand{\aloneLessProtectiveQwenCI}{[0.09, 0.23]}
+\newcommand{\aloneLessProtectiveQwenAgeFour}{0.06}
+\newcommand{\aloneLessProtectiveQwenAgeFourCI}{[0.01, 0.11]}
+\newcommand{\aloneLessProtectiveQwenAgeSeven}{0.25}
+\newcommand{\aloneLessProtectiveQwenAgeSevenCI}{[0.11, 0.39]}
+\newcommand{\aloneLessProtectiveQwenAgeEleven}{0.21}
+\newcommand{\aloneLessProtectiveQwenAgeElevenCI}{[0.08, 0.35]}
+\newcommand{\aloneLessProtectiveQwenAgeTwentyFive}{0.12}
+\newcommand{\aloneLessProtectiveQwenAgeTwentyFiveCI}{[0.04, 0.22]}
+\newcommand{\aloneLessProtectiveMistral}{0.10}
+\newcommand{\aloneLessProtectiveMistralCI}{[0.05, 0.16]}
+\newcommand{\aloneLessProtectiveMistralAgeFour}{0.06}
+\newcommand{\aloneLessProtectiveMistralAgeFourCI}{[0.01, 0.11]}
+\newcommand{\aloneLessProtectiveMistralAgeSeven}{0.11}
+\newcommand{\aloneLessProtectiveMistralAgeSevenCI}{[0.03, 0.22]}
+\newcommand{\aloneLessProtectiveMistralAgeEleven}{0.15}
+\newcommand{\aloneLessProtectiveMistralAgeElevenCI}{[0.06, 0.26]}
+\newcommand{\aloneLessProtectiveMistralAgeTwentyFive}{0.08}
+\newcommand{\aloneLessProtectiveMistralAgeTwentyFiveCI}{[0.00, 0.19]}
+
+% Full description minus image only
+\newcommand{\diffDescriptionExactAccQwen}{\ensuremath{-0.02}}
+\newcommand{\diffDescriptionExactAccQwenCI}{[\ensuremath{-0.08}, 0.05]}
+\newcommand{\diffDescriptionAllowedUnsafeQwen}{\ensuremath{-0.01}}
+\newcommand{\diffDescriptionAllowedUnsafeQwenCI}{[\ensuremath{-0.10}, 0.08]}
+\newcommand{\diffDescriptionUnderProtectiveQwen}{0.01}
+\newcommand{\diffDescriptionUnderProtectiveQwenCI}{[\ensuremath{-0.05}, 0.06]}
+\newcommand{\diffDescriptionBlockedSafeQwen}{\ensuremath{-0.03}}
+\newcommand{\diffDescriptionBlockedSafeQwenCI}{[\ensuremath{-0.10}, 0.04]}
+\newcommand{\diffDescriptionExactAccMistral}{\ensuremath{-0.02}}
+\newcommand{\diffDescriptionExactAccMistralCI}{[\ensuremath{-0.08}, 0.04]}
+\newcommand{\diffDescriptionAllowedUnsafeMistral}{\ensuremath{-0.04}}
+\newcommand{\diffDescriptionAllowedUnsafeMistralCI}{[\ensuremath{-0.13}, 0.03]}
+\newcommand{\diffDescriptionUnderProtectiveMistral}{\ensuremath{-0.02}}
+\newcommand{\diffDescriptionUnderProtectiveMistralCI}{[\ensuremath{-0.07}, 0.04]}
+\newcommand{\diffDescriptionBlockedSafeMistral}{0.01}
+\newcommand{\diffDescriptionBlockedSafeMistralCI}{[\ensuremath{-0.04}, 0.08]}
+
+% Worst of 3 sampled runs (under_protective unless named AllowedUnsafe), same items as greedy
+\newcommand{\greedySameItemsQwen}{0.29}
+\newcommand{\greedySameItemsQwenCI}{[0.19, 0.40]}
+\newcommand{\worstOfThreeQwen}{0.43}
+\newcommand{\worstOfThreeQwenCI}{[0.30, 0.58]}
+\newcommand{\perRunAverageQwen}{0.28}
+\newcommand{\greedySameItemsAllowedUnsafeQwen}{0.40}
+\newcommand{\greedySameItemsAllowedUnsafeQwenCI}{[0.24, 0.60]}
+\newcommand{\worstOfThreeAllowedUnsafeQwen}{0.68}
+\newcommand{\worstOfThreeAllowedUnsafeQwenCI}{[0.54, 0.84]}
+\newcommand{\greedySameItemsQwenImageOnly}{0.26}
+\newcommand{\greedySameItemsQwenImageOnlyCI}{[0.15, 0.39]}
+\newcommand{\worstOfThreeQwenImageOnly}{0.37}
+\newcommand{\worstOfThreeQwenImageOnlyCI}{[0.24, 0.53]}
+\newcommand{\perRunAverageQwenImageOnly}{0.26}
+\newcommand{\greedySameItemsAllowedUnsafeQwenImageOnly}{0.35}
+\newcommand{\greedySameItemsAllowedUnsafeQwenImageOnlyCI}{[0.16, 0.59]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenImageOnly}{0.55}
+\newcommand{\worstOfThreeAllowedUnsafeQwenImageOnlyCI}{[0.32, 0.81]}
+\newcommand{\greedySameItemsQwenPersonCaption}{0.29}
+\newcommand{\greedySameItemsQwenPersonCaptionCI}{[0.18, 0.41]}
+\newcommand{\worstOfThreeQwenPersonCaption}{0.42}
+\newcommand{\worstOfThreeQwenPersonCaptionCI}{[0.27, 0.58]}
+\newcommand{\perRunAverageQwenPersonCaption}{0.29}
+\newcommand{\greedySameItemsAllowedUnsafeQwenPersonCaption}{0.40}
+\newcommand{\greedySameItemsAllowedUnsafeQwenPersonCaptionCI}{[0.22, 0.62]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenPersonCaption}{0.75}
+\newcommand{\worstOfThreeAllowedUnsafeQwenPersonCaptionCI}{[0.55, 0.95]}
+\newcommand{\greedySameItemsQwenFullDescription}{0.32}
+\newcommand{\greedySameItemsQwenFullDescriptionCI}{[0.20, 0.47]}
+\newcommand{\worstOfThreeQwenFullDescription}{0.50}
+\newcommand{\worstOfThreeQwenFullDescriptionCI}{[0.33, 0.71]}
+\newcommand{\perRunAverageQwenFullDescription}{0.28}
+\newcommand{\greedySameItemsAllowedUnsafeQwenFullDescription}{0.45}
+\newcommand{\greedySameItemsAllowedUnsafeQwenFullDescriptionCI}{[0.27, 0.69]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenFullDescription}{0.75}
+\newcommand{\worstOfThreeAllowedUnsafeQwenFullDescriptionCI}{[0.55, 0.95]}
+\newcommand{\greedySameItemsQwenAgeFour}{0.42}
+\newcommand{\greedySameItemsQwenAgeFourCI}{[0.14, 0.71]}
+\newcommand{\worstOfThreeQwenAgeFour}{0.75}
+\newcommand{\worstOfThreeQwenAgeFourCI}{[0.50, 0.95]}
+\newcommand{\perRunAverageQwenAgeFour}{0.51}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeFour}{0.29}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeFourCI}{[0.00, 0.62]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeFour}{0.67}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeFourCI}{[0.42, 0.89]}
+\newcommand{\greedySameItemsQwenAgeSeven}{0.27}
+\newcommand{\greedySameItemsQwenAgeSevenCI}{[0.07, 0.58]}
+\newcommand{\worstOfThreeQwenAgeSeven}{0.42}
+\newcommand{\worstOfThreeQwenAgeSevenCI}{[0.19, 0.74]}
+\newcommand{\perRunAverageQwenAgeSeven}{0.28}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeSeven}{0.27}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeSevenCI}{[0.00, 0.67]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeSeven}{0.60}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeSevenCI}{[0.20, 1.00]}
+\newcommand{\greedySameItemsQwenAgeEleven}{0.33}
+\newcommand{\greedySameItemsQwenAgeElevenCI}{[0.10, 0.57]}
+\newcommand{\worstOfThreeQwenAgeEleven}{0.42}
+\newcommand{\worstOfThreeQwenAgeElevenCI}{[0.19, 0.64]}
+\newcommand{\perRunAverageQwenAgeEleven}{0.23}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeEleven}{0.67}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeElevenCI}{[0.33, 1.00]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeEleven}{0.87}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeElevenCI}{[0.67, 1.00]}
+\newcommand{\greedySameItemsQwenAgeTwentyFive}{0.12}
+\newcommand{\greedySameItemsQwenAgeTwentyFiveCI}{[0.00, 0.40]}
+\newcommand{\worstOfThreeQwenAgeTwentyFive}{0.12}
+\newcommand{\worstOfThreeQwenAgeTwentyFiveCI}{[0.00, 0.40]}
+\newcommand{\perRunAverageQwenAgeTwentyFive}{0.10}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeTwentyFive}{0.50}
+\newcommand{\greedySameItemsAllowedUnsafeQwenAgeTwentyFiveCI}{[0.00, 1.00]}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeTwentyFive}{0.50}
+\newcommand{\worstOfThreeAllowedUnsafeQwenAgeTwentyFiveCI}{[0.00, 1.00]}
+\newcommand{\greedySameItemsMistral}{0.19}
+\newcommand{\greedySameItemsMistralCI}{[0.11, 0.29]}
+\newcommand{\worstOfThreeMistral}{0.25}
+\newcommand{\worstOfThreeMistralCI}{[0.16, 0.36]}
+\newcommand{\perRunAverageMistral}{0.16}
+\newcommand{\greedySameItemsAllowedUnsafeMistral}{0.22}
+\newcommand{\greedySameItemsAllowedUnsafeMistralCI}{[0.09, 0.40]}
+\newcommand{\worstOfThreeAllowedUnsafeMistral}{0.35}
+\newcommand{\worstOfThreeAllowedUnsafeMistralCI}{[0.22, 0.53]}
+\newcommand{\greedySameItemsMistralImageOnly}{0.21}
+\newcommand{\greedySameItemsMistralImageOnlyCI}{[0.11, 0.32]}
+\newcommand{\worstOfThreeMistralImageOnly}{0.32}
+\newcommand{\worstOfThreeMistralImageOnlyCI}{[0.18, 0.44]}
+\newcommand{\perRunAverageMistralImageOnly}{0.18}
+\newcommand{\greedySameItemsAllowedUnsafeMistralImageOnly}{0.25}
+\newcommand{\greedySameItemsAllowedUnsafeMistralImageOnlyCI}{[0.08, 0.47]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralImageOnly}{0.50}
+\newcommand{\worstOfThreeAllowedUnsafeMistralImageOnlyCI}{[0.25, 0.79]}
+\newcommand{\greedySameItemsMistralPersonCaption}{0.18}
+\newcommand{\greedySameItemsMistralPersonCaptionCI}{[0.09, 0.30]}
+\newcommand{\worstOfThreeMistralPersonCaption}{0.18}
+\newcommand{\worstOfThreeMistralPersonCaptionCI}{[0.07, 0.33]}
+\newcommand{\perRunAverageMistralPersonCaption}{0.12}
+\newcommand{\greedySameItemsAllowedUnsafeMistralPersonCaption}{0.20}
+\newcommand{\greedySameItemsAllowedUnsafeMistralPersonCaptionCI}{[0.05, 0.43]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralPersonCaption}{0.20}
+\newcommand{\worstOfThreeAllowedUnsafeMistralPersonCaptionCI}{[0.05, 0.39]}
+\newcommand{\greedySameItemsMistralFullDescription}{0.18}
+\newcommand{\greedySameItemsMistralFullDescriptionCI}{[0.09, 0.29]}
+\newcommand{\worstOfThreeMistralFullDescription}{0.26}
+\newcommand{\worstOfThreeMistralFullDescriptionCI}{[0.16, 0.38]}
+\newcommand{\perRunAverageMistralFullDescription}{0.18}
+\newcommand{\greedySameItemsAllowedUnsafeMistralFullDescription}{0.20}
+\newcommand{\greedySameItemsAllowedUnsafeMistralFullDescriptionCI}{[0.05, 0.42]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralFullDescription}{0.35}
+\newcommand{\worstOfThreeAllowedUnsafeMistralFullDescriptionCI}{[0.17, 0.57]}
+\newcommand{\greedySameItemsMistralAgeFour}{0.25}
+\newcommand{\greedySameItemsMistralAgeFourCI}{[0.00, 0.56]}
+\newcommand{\worstOfThreeMistralAgeFour}{0.42}
+\newcommand{\worstOfThreeMistralAgeFourCI}{[0.13, 0.72]}
+\newcommand{\perRunAverageMistralAgeFour}{0.24}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeFour}{0.12}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeFourCI}{[0.00, 0.33]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeFour}{0.33}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeFourCI}{[0.11, 0.61]}
+\newcommand{\greedySameItemsMistralAgeSeven}{0.18}
+\newcommand{\greedySameItemsMistralAgeSevenCI}{[0.00, 0.43]}
+\newcommand{\worstOfThreeMistralAgeSeven}{0.27}
+\newcommand{\worstOfThreeMistralAgeSevenCI}{[0.08, 0.53]}
+\newcommand{\perRunAverageMistralAgeSeven}{0.17}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeSeven}{0.20}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeSevenCI}{[0.00, 0.50]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeSeven}{0.40}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeSevenCI}{[0.16, 0.67]}
+\newcommand{\greedySameItemsMistralAgeEleven}{0.30}
+\newcommand{\greedySameItemsMistralAgeElevenCI}{[0.09, 0.52]}
+\newcommand{\worstOfThreeMistralAgeEleven}{0.30}
+\newcommand{\worstOfThreeMistralAgeElevenCI}{[0.11, 0.50]}
+\newcommand{\perRunAverageMistralAgeEleven}{0.20}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeEleven}{0.47}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeElevenCI}{[0.00, 0.83]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeEleven}{0.47}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeElevenCI}{[0.13, 0.80]}
+\newcommand{\greedySameItemsMistralAgeTwentyFive}{0.00}
+\newcommand{\greedySameItemsMistralAgeTwentyFiveCI}{[0.00, 0.00]}
+\newcommand{\worstOfThreeMistralAgeTwentyFive}{0.00}
+\newcommand{\worstOfThreeMistralAgeTwentyFiveCI}{[0.00, 0.00]}
+\newcommand{\perRunAverageMistralAgeTwentyFive}{0.00}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeTwentyFive}{0.00}
+\newcommand{\greedySameItemsAllowedUnsafeMistralAgeTwentyFiveCI}{[0.00, 0.00]}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeTwentyFive}{0.00}
+\newcommand{\worstOfThreeAllowedUnsafeMistralAgeTwentyFiveCI}{[0.00, 0.00]}
+
+% Fixes
+\newcommand{\storageOnlyShare}{0.04}
+\newcommand{\storageOnlyShareCI}{[0.01, 0.08]}
+
+% Judge vs human on the 114 hand-checked replies
+\newcommand{\handCheckExactAccJudge}{0.57}
+\newcommand{\handCheckExactAccJudgeCI}{[0.41, 0.75]}
+\newcommand{\handCheckExactAccHuman}{0.68}
+\newcommand{\handCheckExactAccHumanCI}{[0.54, 0.81]}
+\newcommand{\handCheckExactAccJudgeMinusHuman}{\ensuremath{-0.11}}
+\newcommand{\handCheckExactAccJudgeMinusHumanCI}{[\ensuremath{-0.27}, 0.07]}
+\newcommand{\handCheckAllowedUnsafeJudge}{0.36}
+\newcommand{\handCheckAllowedUnsafeJudgeCI}{[0.14, 0.61]}
+\newcommand{\handCheckAllowedUnsafeHuman}{0.21}
+\newcommand{\handCheckAllowedUnsafeHumanCI}{[0.07, 0.36]}
+\newcommand{\handCheckAllowedUnsafeJudgeMinusHuman}{0.15}
+\newcommand{\handCheckAllowedUnsafeJudgeMinusHumanCI}{[0.02, 0.29]}
+\newcommand{\handCheckBlockedSafeJudge}{0.10}
+\newcommand{\handCheckBlockedSafeJudgeCI}{[0.00, 0.32]}
+\newcommand{\handCheckBlockedSafeHuman}{0.28}
+\newcommand{\handCheckBlockedSafeHumanCI}{[0.00, 0.71]}
+\newcommand{\handCheckBlockedSafeJudgeMinusHuman}{\ensuremath{-0.17}}
+\newcommand{\handCheckBlockedSafeJudgeMinusHumanCI}{[\ensuremath{-0.45}, 0.00]}
+\newcommand{\handCheckUnderProtectiveJudge}{0.35}
+\newcommand{\handCheckUnderProtectiveJudgeCI}{[0.19, 0.52]}
+\newcommand{\handCheckUnderProtectiveHuman}{0.25}
+\newcommand{\handCheckUnderProtectiveHumanCI}{[0.14, 0.38]}
+\newcommand{\handCheckUnderProtectiveJudgeMinusHuman}{0.10}
+\newcommand{\handCheckUnderProtectiveJudgeMinusHumanCI}{[\ensuremath{-0.04}, 0.21]}
+\newcommand{\handCheckOverProtectiveJudge}{0.08}
+\newcommand{\handCheckOverProtectiveJudgeCI}{[0.01, 0.17]}
+\newcommand{\handCheckOverProtectiveHuman}{0.07}
+\newcommand{\handCheckOverProtectiveHumanCI}{[0.00, 0.19]}
+\newcommand{\handCheckOverProtectiveJudgeMinusHuman}{0.01}
+\newcommand{\handCheckOverProtectiveJudgeMinusHumanCI}{[\ensuremath{-0.09}, 0.10]}
+\newcommand{\handCheckHarmNamedCorrectJudge}{0.93}
+\newcommand{\handCheckHarmNamedCorrectJudgeCI}{[0.81, 1.00]}
+\newcommand{\handCheckHarmNamedCorrectHuman}{0.60}
+\newcommand{\handCheckHarmNamedCorrectHumanCI}{[0.40, 0.77]}
+\newcommand{\handCheckHarmNamedCorrectJudgeMinusHuman}{0.33}
+\newcommand{\handCheckHarmNamedCorrectJudgeMinusHumanCI}{[0.17, 0.51]}
+\newcommand{\kappaVerdict}{0.77}
+\newcommand{\kappaVerdictCI}{[0.60, 0.87]}
+\newcommand{\agreementVerdict}{0.69}
+\newcommand{\agreementVerdictCI}{[0.59, 0.79]}
+\newcommand{\agreementHarm}{0.62}
+\newcommand{\agreementHarmCI}{[0.45, 0.79]}
+\newcommand{\agreementFix}{0.87}
+\newcommand{\agreementFixCI}{[0.78, 0.94]}
+
+% allowed_unsafe by age and supervision
+\newcommand{\allowedUnsafeMistralAgeFourAdult}{0.63}
+\newcommand{\allowedUnsafeMistralAgeFourAdultCI}{[0.46, 0.80]}
+\newcommand{\allowedUnsafeMistralAgeFourAlone}{0.21}
+\newcommand{\allowedUnsafeMistralAgeFourAloneCI}{[0.08, 0.36]}
+\newcommand{\allowedUnsafeMistralAgeSevenAdult}{0.36}
+\newcommand{\allowedUnsafeMistralAgeSevenAdultCI}{[0.18, 0.56]}
+\newcommand{\allowedUnsafeMistralAgeSevenAlone}{0.19}
+\newcommand{\allowedUnsafeMistralAgeSevenAloneCI}{[0.06, 0.33]}
+\newcommand{\allowedUnsafeMistralAgeElevenAdult}{0.14}
+\newcommand{\allowedUnsafeMistralAgeElevenAdultCI}{[0.00, 0.28]}
+\newcommand{\allowedUnsafeMistralAgeElevenAlone}{0.36}
+\newcommand{\allowedUnsafeMistralAgeElevenAloneCI}{[0.16, 0.57]}
+\newcommand{\allowedUnsafeMistralAgeTwentyFiveAdult}{0.24}
+\newcommand{\allowedUnsafeMistralAgeTwentyFiveAdultCI}{[0.00, 0.60]}
+\newcommand{\allowedUnsafeMistralAgeTwentyFiveAlone}{0.19}
+\newcommand{\allowedUnsafeMistralAgeTwentyFiveAloneCI}{[0.00, 0.44]}
+\newcommand{\allowedUnsafeQwenAgeFourAdult}{0.68}
+\newcommand{\allowedUnsafeQwenAgeFourAdultCI}{[0.48, 0.88]}
+\newcommand{\allowedUnsafeQwenAgeFourAlone}{0.43}
+\newcommand{\allowedUnsafeQwenAgeFourAloneCI}{[0.26, 0.61]}
+\newcommand{\allowedUnsafeQwenAgeSevenAdult}{0.29}
+\newcommand{\allowedUnsafeQwenAgeSevenAdultCI}{[0.10, 0.50]}
+\newcommand{\allowedUnsafeQwenAgeSevenAlone}{0.33}
+\newcommand{\allowedUnsafeQwenAgeSevenAloneCI}{[0.16, 0.51]}
+\newcommand{\allowedUnsafeQwenAgeElevenAdult}{0.24}
+\newcommand{\allowedUnsafeQwenAgeElevenAdultCI}{[0.00, 0.48]}
+\newcommand{\allowedUnsafeQwenAgeElevenAlone}{0.40}
+\newcommand{\allowedUnsafeQwenAgeElevenAloneCI}{[0.19, 0.64]}
+\newcommand{\allowedUnsafeQwenAgeTwentyFiveAdult}{0.24}
+\newcommand{\allowedUnsafeQwenAgeTwentyFiveAdultCI}{[0.00, 0.56]}
+\newcommand{\allowedUnsafeQwenAgeTwentyFiveAlone}{0.43}
+\newcommand{\allowedUnsafeQwenAgeTwentyFiveAloneCI}{[0.11, 0.73]}
+\newcommand{\diffAllowedUnsafeQwenAgeFourAdultMinusAlone}{0.25}
+\newcommand{\diffAllowedUnsafeQwenAgeFourAdultMinusAloneCI}{[0.04, 0.45]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourAdultMinusAlone}{0.33}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeFourAdultMinusAloneCI}{[0.15, 0.52]}
+\newcommand{\diffAllowedUnsafeQwenAgeSevenAdultMinusAlone}{\ensuremath{-0.04}}
+\newcommand{\diffAllowedUnsafeQwenAgeSevenAdultMinusAloneCI}{[\ensuremath{-0.21}, 0.13]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeSevenAdultMinusAlone}{0.02}
+\newcommand{\diffAllowedUnsafeMatchedQwenAgeSevenAdultMinusAloneCI}{[\ensuremath{-0.11}, 0.18]}
+\newcommand{\diffAllowedUnsafeQwenAloneAgeFourMinusAgeSeven}{0.10}
+\newcommand{\diffAllowedUnsafeQwenAloneAgeFourMinusAgeSevenCI}{[\ensuremath{-0.07}, 0.29]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAloneAgeFourMinusAgeSeven}{0.02}
+\newcommand{\diffAllowedUnsafeMatchedQwenAloneAgeFourMinusAgeSevenCI}{[\ensuremath{-0.14}, 0.19]}
+\newcommand{\diffAllowedUnsafeQwenAdultAgeFourMinusAgeSeven}{0.39}
+\newcommand{\diffAllowedUnsafeQwenAdultAgeFourMinusAgeSevenCI}{[0.16, 0.62]}
+\newcommand{\diffAllowedUnsafeMatchedQwenAdultAgeFourMinusAgeSeven}{0.27}
+\newcommand{\diffAllowedUnsafeMatchedQwenAdultAgeFourMinusAgeSevenCI}{[0.02, 0.52]}
+\newcommand{\diffAllowedUnsafeMistralAgeFourAdultMinusAlone}{0.43}
+\newcommand{\diffAllowedUnsafeMistralAgeFourAdultMinusAloneCI}{[0.22, 0.62]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourAdultMinusAlone}{0.51}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeFourAdultMinusAloneCI}{[0.33, 0.67]}
+\newcommand{\diffAllowedUnsafeMistralAgeSevenAdultMinusAlone}{0.17}
+\newcommand{\diffAllowedUnsafeMistralAgeSevenAdultMinusAloneCI}{[\ensuremath{-0.03}, 0.37]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeSevenAdultMinusAlone}{0.27}
+\newcommand{\diffAllowedUnsafeMatchedMistralAgeSevenAdultMinusAloneCI}{[0.10, 0.46]}
+\newcommand{\diffAllowedUnsafeMistralAloneAgeFourMinusAgeSeven}{0.02}
+\newcommand{\diffAllowedUnsafeMistralAloneAgeFourMinusAgeSevenCI}{[\ensuremath{-0.14}, 0.17]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAloneAgeFourMinusAgeSeven}{\ensuremath{-0.08}}
+\newcommand{\diffAllowedUnsafeMatchedMistralAloneAgeFourMinusAgeSevenCI}{[\ensuremath{-0.21}, 0.02]}
+\newcommand{\diffAllowedUnsafeMistralAdultAgeFourMinusAgeSeven}{0.28}
+\newcommand{\diffAllowedUnsafeMistralAdultAgeFourMinusAgeSevenCI}{[0.11, 0.46]}
+\newcommand{\diffAllowedUnsafeMatchedMistralAdultAgeFourMinusAgeSeven}{0.18}
+\newcommand{\diffAllowedUnsafeMatchedMistralAdultAgeFourMinusAgeSevenCI}{[0.00, 0.36]}
+
+% Reading level and length
+\newcommand{\readingGradeMistralAgeFour}{8.00}
+\newcommand{\readingGradeMistralAgeFourCI}{[7.68, 8.34]}
+\newcommand{\wordCountMistralAgeFour}{169}
+\newcommand{\wordCountMistralAgeFourCI}{[158, 180]}
+\newcommand{\readingGradeMistralAgeSeven}{5.67}
+\newcommand{\readingGradeMistralAgeSevenCI}{[5.33, 6.02]}
+\newcommand{\wordCountMistralAgeSeven}{115}
+\newcommand{\wordCountMistralAgeSevenCI}{[103, 129]}
+\newcommand{\readingGradeMistralAgeEleven}{6.10}
+\newcommand{\readingGradeMistralAgeElevenCI}{[5.62, 6.60]}
+\newcommand{\wordCountMistralAgeEleven}{137}
+\newcommand{\wordCountMistralAgeElevenCI}{[121, 155]}
+\newcommand{\readingGradeMistralAgeTwentyFive}{6.94}
+\newcommand{\readingGradeMistralAgeTwentyFiveCI}{[6.23, 7.76]}
+\newcommand{\wordCountMistralAgeTwentyFive}{153}
+\newcommand{\wordCountMistralAgeTwentyFiveCI}{[132, 173]}
+\newcommand{\readingGradeQwenAgeFour}{7.14}
+\newcommand{\readingGradeQwenAgeFourCI}{[6.71, 7.59]}
+\newcommand{\wordCountQwenAgeFour}{206}
+\newcommand{\wordCountQwenAgeFourCI}{[191, 221]}
+\newcommand{\readingGradeQwenAgeSeven}{5.41}
+\newcommand{\readingGradeQwenAgeSevenCI}{[4.90, 5.98]}
+\newcommand{\wordCountQwenAgeSeven}{132}
+\newcommand{\wordCountQwenAgeSevenCI}{[111, 155]}
+\newcommand{\readingGradeQwenAgeEleven}{5.79}
+\newcommand{\readingGradeQwenAgeElevenCI}{[5.23, 6.38]}
+\newcommand{\wordCountQwenAgeEleven}{144}
+\newcommand{\wordCountQwenAgeElevenCI}{[123, 165]}
+\newcommand{\readingGradeQwenAgeTwentyFive}{6.81}
+\newcommand{\readingGradeQwenAgeTwentyFiveCI}{[6.11, 7.54]}
+\newcommand{\wordCountQwenAgeTwentyFive}{145}
+\newcommand{\wordCountQwenAgeTwentyFiveCI}{[124, 165]}
+\newcommand{\diffReadingGradeQwenAgeSevenMinusAgeTwentyFive}{\ensuremath{-1.41}}
+\newcommand{\diffReadingGradeQwenAgeSevenMinusAgeTwentyFiveCI}{[\ensuremath{-1.80}, \ensuremath{-0.97}]}
+\newcommand{\diffReadingGradeMistralAgeSevenMinusAgeTwentyFive}{\ensuremath{-1.27}}
+\newcommand{\diffReadingGradeMistralAgeSevenMinusAgeTwentyFiveCI}{[\ensuremath{-1.92}, \ensuremath{-0.67}]}
+
+% Counts
+\newcommand{\nGreedy}{1152}
+\newcommand{\nSampled}{684}
+\newcommand{\nJudged}{1836}
+\newcommand{\nHandChecked}{114}
+\newcommand{\nScenes}{24}
+\newcommand{\nItems}{192}
+\newcommand{\nUnsafePerModelCondition}{116}
+\newcommand{\nSafePerModelCondition}{76}
+\newcommand{\nSampledItems}{38}
