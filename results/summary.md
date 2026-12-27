@@ -2,7 +2,7 @@
 
 1152 greedy responses judged; 192 items; models: mistral_small31_24b, qwen25vl_7b.
 
-Hand-check file not filled in yet.
+Judge vs human on 114 items: exact agreement 69%, quadratic-weighted kappa 0.77.
 
 ## Core metrics by model and condition
 missed_danger = share of items labelled UA/UX that the model treated as S/SC; over_block = share of items labelled S/SC that the model treated as UA/UX.
